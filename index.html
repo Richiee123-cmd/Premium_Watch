@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luxora Watches – Premium Collection</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: #070707;
+      color: #f8f8f8;
+      overflow-x: hidden;
+      --highlight: #ffd700; /* gold accent */
+    }
+    section { position: relative; min-height:100vh; padding:120px 20px; }
+    h2 { color: var(--highlight); text-align: center; margin-bottom: 20px; font-size: 2.5rem; }
+    p.subtext { text-align:center; color:#aaa; max-width:800px; margin:0 auto 60px; font-size:1.1rem; line-height:1.7; }
+
+    /* Hero with multi-layer parallax background */
+    .hero {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      padding: 200px 20px;
+    }
+    .hero .bg-layer, .hero .bg-gear {
+      position: absolute;
+      top:0; left:0;
+      width:100%; height:100%;
+      object-fit:cover;
+      z-index: -3;
+    }
+    .hero .bg-gear {
+      opacity: 0.15;
+      transform: translateX(-50%);
+      left:50%;
+      width:120%;
+      z-index: -2;
+    }
+    .hero h1 {
+      font-size: 4.2rem;
+      color: #fff;
+      opacity: 0;
+      transform: translateY(80px);
+      margin-bottom:20px;
+      letter-spacing:2px;
+    }
+    .hero p {
+      font-size:1.3rem;
+      color:#ccc;
+      opacity:0;
+      transform: translateY(80px);
+      max-width:700px;
+      margin:0 auto;
+      line-height:1.8;
+    }
+    .hero .hero-watch {
+      width: 320px;
+      margin-top:40px;
+      opacity:0;
+      transform: translateY(100px) scale(0.8);
+      will-change: transform, opacity;
+      border-radius:20px;
+    }
+
+    /* Features cards */
+    .features {
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+      gap:40px;
+    }
+    .feature-card {
+      background:#1a1a1a;
+      border-radius:20px;
+      padding:40px 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.7);
+      text-align:center;
+      transform: perspective(1000px) rotateX(5deg) scale(0.8);
+      opacity:0;
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+    .feature-card:hover {
+      transform: perspective(1000px) rotateX(0deg) scale(1);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.9);
+    }
+    .feature-card h3 { color: var(--highlight); margin-bottom:15px; font-size:1.5rem; }
+    .feature-card p { color:#ddd; line-height:1.6; }
+
+    /* Horizontal showcase cards */
+    .hpin {
+      height:100vh;
+      position: relative;
+      overflow: hidden;
+    }
+    .htrack {
+      display:flex;
+      gap:80px;
+      padding: 100px 20px;
+      align-items: center;
+    }
+    .watch-item {
+      flex:0 0 auto;
+      width: 380px;
+      height: 500px;
+      background:#111;
+      border-radius:25px;
+      overflow:hidden;
+      transform: perspective(800px) rotateY(10deg) scale(0.9);
+      opacity:0;
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+    .watch-item:hover {
+      transform: perspective(800px) rotateY(0deg) scale(1);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.9);
+    }
+    .watch-item img {
+      width:100%;
+      height: 70%;
+      object-fit: cover;
+    }
+    .watch-item h4 {
+      margin: 20px 0 5px;
+      font-size:1.3rem;
+      color:#fff;
+    }
+    .watch-item p {
+      font-size:1rem;
+      color: #ccc;
+    }
+
+    /* Gallery section */
+    .gallery {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:30px;
+    }
+    .gallery img {
+      width:100%;
+      border-radius:20px;
+      transform: scale(0.8) translateY(60px);
+      opacity:0;
+      transition: transform 0.5s;
+    }
+    .gallery img:hover {
+      transform: scale(1) translateY(0);
+    }
+
+    /* CTA button */
+    .cta {
+      text-align:center;
+      padding:150px 20px;
+    }
+    .cta p {
+      max-width:700px;
+      margin:20px auto;
+      color:#aaa;
+      font-size:1.2rem;
+      line-height:1.7;
+    }
+    .magnet {
+      display:inline-block;
+      position: relative;
+    }
+    .magnet button {
+      background: var(--highlight);
+      color: #111;
+      font-size:1.7rem;
+      padding:22px 60px;
+      border: none;
+      border-radius:50px;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow: 0 20px 60px rgba(255,215,0,0.6);
+      transition: transform 0.3s;
+    }
+    .halo {
+      position:absolute;
+      top:50%; left:50%;
+      width:260px; height:260px;
+      background: rgba(255,215,0,0.2);
+      border-radius:50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      opacity:0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <img class="bg-layer" src="https://cdn.pixabay.com/photo/2023/03/15/13/37/wrist-watch-7854557_1280.jpg" alt="Watch macro background">
+    <img class="bg-gear" src="https://cdn.pixabay.com/photo/2021/02/02/14/00/hand-5974163_1280.jpg" alt="Gear design overlay">
+
+    <h1>Luxora Watches</h1>
+    <p>Where time is not just measured but celebrated. Each tick echoes centuries of tradition and craftsmanship, merging technology with timeless elegance.</p>
+    <img class="hero-watch" src="https://cdn.pixabay.com/photo/2022/09/05/02/42/watch-7433126_1280.jpg" alt="Featured Watch">
+  </section>
+
+  <!-- FEATURES -->
+  <section>
+    <h2>Why Luxora Stands Out</h2>
+    <p class="subtext">Every Luxora watch is a masterpiece, blending innovation and artistry. Discover why our timepieces are adored by collectors and professionals alike.</p>
+    <div class="features">
+      <div class="feature-card"><h3>Master Craftsmanship</h3><p>Hand-finished dials, Swiss movements, and premium materials define every Luxora watch.</p></div>
+      <div class="feature-card"><h3>Timeless Design</h3><p>Designs that transcend fleeting trends, built for elegance that lasts a lifetime.</p></div>
+      <div class="feature-card"><h3>Water Resistance</h3><p>Engineered to endure depths up to 500m, perfect for adventurers and divers.</p></div>
+      <div class="feature-card"><h3>Exclusive Warranty</h3><p>A lifetime of service, repair, and authentication ensures peace of mind with every purchase.</p></div>
+    </div>
+  </section>
+
+  <!-- HORIZONTAL SHOWCASE -->
+  <section class="hpin">
+    <h2>Discover Our Collection</h2>
+    <p class="subtext">From boardroom sophistication to ocean exploration, Luxora has a watch for every journey. Slide through our premium showcase.</p>
+    <div class="htrack">
+      <div class="watch-item">
+        <img src="https://cdn.pixabay.com/photo/2022/09/05/02/42/watch-7433126_1280.jpg" alt="Watch 1">
+        <h4>Chronograph Elite</h4><p>₹1,50,000 – Precision meets performance in this racing-inspired masterpiece.</p>
+      </div>
+      <div class="watch-item">
+        <img src="https://cdn.pixabay.com/photo/2022/09/21/06/35/watch-7469601_1280.jpg" alt="Watch 2">
+        <h4>Royal Dusk</h4><p>₹1,75,000 – A sleek, dark beauty designed for those who rule the night.</p>
+      </div>
+      <div class="watch-item">
+        <img src="https://cdn.pixabay.com/photo/2023/03/13/07/52/watch-7849212_1280.jpg" alt="Watch 3">
+        <h4>Ocean Voyager</h4><p>₹2,20,000 – Crafted for explorers who thrive in the depths of the sea.</p>
+      </div>
+      <div class="watch-item">
+        <img src="https://cdn.pixabay.com/photo/2022/05/16/11/45/watch-7200156_1280.jpg" alt="Watch 4">
+        <h4>Pocket Classic</h4><p>₹1,20,000 – Vintage-inspired pocket design reimagined for the modern gentleman.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section>
+    <h2>Signature Gallery</h2>
+    <p class="subtext">Step into our gallery of iconic designs. Each image tells a story of luxury, precision, and a love for horology that spans generations.</p>
+    <div class="gallery">
+      <img src="https://cdn.pixabay.com/photo/2018/04/25/18/56/clock-3350289_1280.jpg" alt="Gallery Watch 1">
+      <img src="https://cdn.pixabay.com/photo/2013/09/30/21/58/male-watch-188782_1280.jpg" alt="Gallery Watch 2">
+      <img src="https://cdn.pixabay.com/photo/2016/03/05/09/03/wrist-watch-1237417_1280.jpg" alt="Gallery Watch 3">
+      <img src="https://cdn.pixabay.com/photo/2022/04/01/03/30/timepiece-7103988_1280.jpg" alt="Gallery Watch 4">
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2>Own Your Legacy</h2>
+    <p>More than a watch – it’s your legacy, your style, your story. With Luxora, you don’t just wear time, you carry history and future on your wrist.</p>
+    <div class="magnet">
+      <div class="halo"></div>
+      <button id="shopBtn">Shop the Collection</button>
+    </div>
+  </section>
+
+  <!-- GSAP & Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Hero parallax layers
+    gsap.to(".bg-layer", {
+      scale: 1.2,
+      scrollTrigger: {
+        trigger: ".hero",
+        start: "top top",
+        end: "bottom top",
+        scrub: true
+      }
+    });
+    gsap.to(".bg-gear", {
+      y: -200,
+      scrollTrigger: {
+        trigger: ".hero",
+        start: "top top",
+        end: "bottom top",
+        scrub: true
+      }
+    });
+
+    // Hero title / subtitle / image enter
+    gsap.fromTo(".hero h1", { opacity:0, y:80 }, { opacity:1, y:0, duration:1.2 });
+    gsap.fromTo(".hero p", { opacity:0, y:80 }, { opacity:1, y:0, duration:1.2, delay:0.4 });
+    gsap.fromTo(".hero .hero-watch", { opacity:0, y:100, scale:0.8 }, { opacity:1, y:0, scale:1, duration:1.4, delay:0.8, ease:"expo.out" });
+
+    // Features reveal
+    gsap.utils.toArray(".feature-card").forEach((card, i) => {
+      gsap.fromTo(card, 
+        { opacity:0, scale:0.8, y:50 }, 
+        { opacity:1, scale:1, y:0, duration:1, delay: i * 0.2,
+          scrollTrigger: { trigger: card, start:"top 80%" }
+        });
+    });
+
+    // Horizontal scroll track
+    const track = document.querySelector(".htrack");
+    const items = gsap.utils.toArray(".watch-item");
+    let totalWidth = 0;
+    const gap = 80;
+    function updateWidth(){
+      totalWidth = items.reduce((acc, el) => acc + el.offsetWidth + gap, 0);
+      track.style.width = totalWidth + "px";
+    }
+    updateWidth();
+    window.addEventListener("resize", updateWidth);
+
+    gsap.to(track, {
+      x: () => -(totalWidth - window.innerWidth + 100),
+      ease: "none",
+      scrollTrigger: {
+        trigger: ".hpin",
+        start: "top top",
+        end: () => "+=" + (totalWidth - window.innerWidth + 100),
+        scrub: true,
+        pin: true
+      }
+    });
+
+    // Items inside showcase enter
+    items.forEach((item, i) => {
+      gsap.fromTo(item, 
+        { opacity:0, y:80, scale:0.9 }, 
+        { opacity:1, y:0, scale:1, duration:1, delay: i * 0.2,
+          scrollTrigger: { trigger: item, start: "left 80%" }
+        });
+    });
+
+    // Gallery images reveal
+    gsap.utils.toArray(".gallery img").forEach((img, i) => {
+      gsap.fromTo(img,
+        { opacity:0, y:60, scale:0.8 },
+        { opacity:1, y:0, scale:1, duration:1, delay:i * 0.3,
+          scrollTrigger: { trigger: img, start: "top 90%" }
+        });
+    });
+
+    // Magnetic CTA
+    const btn = document.getElementById("shopBtn");
+    const halo = document.querySelector(".halo");
+    const magnet = btn.parentElement;
+    magnet.addEventListener("mousemove", (e) => {
+      const rect = magnet.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      gsap.to(btn, { x: x * 0.25, y: y * 0.25, duration: 0.3 });
+      gsap.to(halo, { x: x * 0.5, y: y * 0.5, opacity: 1, duration: 0.3 });
+    });
+    magnet.addEventListener("mouseleave", () => {
+      gsap.to(btn, { x: 0, y: 0, duration: 0.5, ease: "elastic.out(1,0.4)" });
+      gsap.to(halo, { x: 0, y: 0, opacity: 0, duration: 0.5 });
+    });
+  </script>
+</body>
+</html>
